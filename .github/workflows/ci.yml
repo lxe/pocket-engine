@@ -5,7 +5,7 @@ on:
 
 jobs:
   cpu:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'orble-4' }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -18,7 +18,7 @@ jobs:
 
   kernels:
     # Compiles the CUDA kernels and the CUDA build of the crate; no GPU needed.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'orble-4' }}
     container: nvidia/cuda:13.0.0-devel-ubuntu24.04
     strategy:
       matrix:
